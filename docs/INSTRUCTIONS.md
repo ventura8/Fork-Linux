@@ -137,3 +137,9 @@ publishing.
 - `fork-linux doctor [--json] [--deep]`, `fork-linux logs [--bundle]`, `fork-linux run --debug`.
 - Packaging E2E failures: the cell log names the failed assert (`E2E FAIL (<format>): ...`).
 - Docker images are cached by Dockerfile digest; `FL_CI_FORCE_BUILD=1` rebuilds.
+
+## Optional error reporting and analytics
+
+See [Better Stack reporting](TELEMETRY.md) for opt-in configuration, privacy,
+credentials and the `fork-linux telemetry status|test` commands. Offline mode
+always disables delivery. Reported launch preparation is not a Fork startup check.

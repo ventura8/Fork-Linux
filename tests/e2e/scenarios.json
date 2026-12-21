@@ -5018,5 +5018,18 @@
     "tests": [
       "tests/e2e/test_real_display.py::test_non_latin_text_is_drawn_with_the_linux_fonts"
     ]
+  },
+  {
+    "id": "D-TELEMETRY",
+    "area": "doctor",
+    "title": "Optional Better Stack reporting honors consent and offline mode",
+    "tiers": [
+      "real-fork"
+    ],
+    "provided_by": "this-branch",
+    "pending_merge": false,
+    "tests": [
+      "tests/e2e/test_real_doctor.py::test_telemetry_consent_and_offline"
+    ]
   }
 ]

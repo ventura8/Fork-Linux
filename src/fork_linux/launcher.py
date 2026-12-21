@@ -706,6 +706,9 @@ def _exec(spec: LaunchSpec, *, truncate: bool, execvpe: Callable[..., Any]) -> i
                 raise ForkLinuxError(f"cannot write Wine's log {spec.log_file}: {exc.strerror or exc}") from None
         log.debug("exec %s (cwd %s, log %s)", spec.argv, spec.cwd, spec.log_file)
         try:
+            from . import telemetry
+
+            telemetry.launch_prepared()
             execvpe(spec.argv[0], spec.argv, spec.env)
         except OSError as exc:
             _restore_output(saved)

@@ -51,3 +51,8 @@ Canonical rules: [AGENTS.md](../../../AGENTS.md).
     (`FL_E2E_REMOTE_DIR`, default `~/fork-linux-ci`) and runs its share of the modules there (`e2e-plan.py
     split`), containers only on that machine too, logs in `logs/e2e-wine/remote-HOST/`.
 - Tests never touch the real home, network or Wine unless gated (hard rule 16); use `xdg`, `fake_bin`, `http_server`.
+
+- Optional reporting: `tests/test_telemetry.py` exercises consent, endpoint
+  validation, transport failures, private-data exclusion and bounded flushing;
+  run it with CLI/config/launcher tests. `D-TELEMETRY` in the real doctor tier
+  checks the installed command and offline mode. Unit tests fake all delivery.

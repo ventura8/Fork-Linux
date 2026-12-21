@@ -356,3 +356,18 @@ v1.0.0 was built in phases; rows marked **(planned)** do not exist yet. When you
 * **Release commit**: `release: vX.Y.Z - <Title>` (e.g. `release: v1.0.0 - First public release`); its body summarises **all** changes on the branch (see the `release` skill). The tag `vX.Y.Z` must equal `VERSION`.
 * **Branches**: default branch **`main`**; release integration branches `feature/vX.Y.Z` (e.g. `feature/v1.0.0`); topic branches `feature/<topic>` and `fix/<topic>`. PRs target `main` and use [the PR template](.github/pull_request_template.md).
 * **Never push, tag, force-push or publish without being asked** by the maintainer (hard rule 17). Local commits only when asked; never rewrite published history.
+
+## Optional wrapper telemetry
+
+`telemetry.py` uses stdlib HTTPS for separate Better Stack Errors envelopes and
+Logs JSON. Consent is `telemetry.enabled=false` by default; `--offline` always
+wins. Configuration and privacy limits are in `docs/TELEMETRY.md`. Never add raw
+messages, arguments, paths, locals, source text, repository data, or log uploads.
+Keep the 1.2 s total flush deadline and 150 ms pre-exec deadline. Routine command
+outcomes stay out of Errors; `launch.prepared` never means Fork started. The
+`telemetry status|test` command must not report itself as production usage.
+Run `tests/test_telemetry.py` plus CLI/config/launcher tests and scenario
+`D-TELEMETRY`. Verify Errors and Logs independently with synthetic data before
+releasing transport changes; an HTTP 2xx alone is not indexed-event evidence.
+Keep Logs source tokens in the launch environment and team API tokens out of
+all client code and artifacts. Do not use Tutti for this maintainer-requested work.

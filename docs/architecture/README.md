@@ -45,3 +45,11 @@ workflows `check.yml`, `release.yml`, `e2e-wine.yml`, `upstream-watch.yml`; one 
 stage / cell under `docker/`. The coverage stage ends with `scripts/check-coverage.py`:
 SonarQube's per-file coverage of every measured Python and C file (every file >= 90%, Python
 100% line + branch), its scope read from `sonar-project.properties`.
+
+## Wrapper telemetry
+
+`cli.py` owns one `telemetry.Session` per invocation. Errors and structured
+command outcomes use separate destinations. `launcher._exec` flushes a launch
+preparation event before replacing Python with Wine. The stdlib transport has
+bounded daemon workers, fixed payload fields, no redirects and no persistent
+queue. See [privacy and delivery limits](../TELEMETRY.md).

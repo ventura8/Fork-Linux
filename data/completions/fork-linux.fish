@@ -122,6 +122,8 @@ complete -c fork-linux -n '__fish_seen_subcommand_from doctor' -l fix -d 'repair
 complete -c fork-linux -n '__fish_seen_subcommand_from doctor' -l deep -d 'also run Fork\'s bundled git under Wine (slow)'
 complete -c fork-linux -n '__fish_seen_subcommand_from doctor' -l network -d 'also check the download hosts and Fork\'s feed'
 complete -c fork-linux -n '__fish_seen_subcommand_from doctor' -l check -r -d 'run only these checks (ids such as wine.present, or groups such as wine)'
+complete -c fork-linux -n '__fish_use_subcommand' -a telemetry -d 'inspect or test optional Better Stack reporting'
+complete -c fork-linux -n '__fish_seen_subcommand_from telemetry' -a 'status test'
 complete -c fork-linux -n '__fish_use_subcommand' -a uninstall -d 'remove the desktop integration (with --purge: everything fork-linux created)'
 complete -c fork-linux -n '__fish_seen_subcommand_from uninstall' -l purge -d 'also delete the prefix, runtimes, caches and config'
 complete -c fork-linux -n '__fish_seen_subcommand_from uninstall' -l keep-downloads -d 'with --purge: keep the download caches (ours and winetricks\')'

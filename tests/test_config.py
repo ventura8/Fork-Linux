@@ -16,6 +16,7 @@ from fork_linux.errors import ForkLinuxError, UsageError
 from fork_linux.paths import Paths
 
 CONTRACT = {
+    "telemetry": {"enabled": "false", "errors_dsn": "", "logs_url": ""},
     "wine": {
         "provider": "managed",
         "build": "",

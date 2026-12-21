@@ -28,7 +28,7 @@ _fork_linux_node() {
 		"")
 			_fl_opts='-h --help -V --version --json --prefix --gui --no-gui --offline -v --verbose -q --quiet --allow-root'
 			_fl_vopts='--prefix'
-			_fl_subs='setup run open update snapshot rollback settings desktop ssh git-bridge repo logs doctor uninstall status version about credits config'
+			_fl_subs='setup run open update snapshot rollback settings desktop ssh git-bridge repo logs doctor telemetry uninstall status version about credits config'
 			_fl_pos=0
 			_fl_pos_words=''
 			;;
@@ -291,6 +291,13 @@ _fork_linux_node() {
 			_fl_pos=0
 			_fl_pos_words=''
 			;;
+		"telemetry")
+			_fl_opts='-h --help --json --prefix --gui --no-gui --offline -v --verbose -q --quiet --allow-root'
+			_fl_vopts='--prefix'
+			_fl_subs=''
+			_fl_pos=1
+			_fl_pos_words='status test'
+			;;
 		"uninstall")
 			_fl_opts='-h --help --json --prefix --gui --no-gui --offline -v --verbose -q --quiet --allow-root --purge --keep-downloads --yes'
 			_fl_vopts='--prefix'
@@ -531,6 +538,9 @@ _fork_linux_value() {
 			_fork_linux_dirs
 			;;
 		"doctor|--check")
+			;;
+		"telemetry|--prefix")
+			_fork_linux_dirs
 			;;
 		"uninstall|--prefix")
 			_fork_linux_dirs

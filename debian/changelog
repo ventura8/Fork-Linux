@@ -1,3 +1,12 @@
+fork-linux (1.1.0) resolute; urgency=medium
+
+  * Add opt-in Better Stack wrapper error reporting and usage analytics.
+  * Keep private data local; bound delivery and honor offline mode.
+  * Add telemetry status and synthetic delivery checks.
+  * Not affiliated with Fork's developers; buy Fork at https://git-fork.com/buy.
+
+ -- Sergiu Alexandrescu <alexandrescu.sergiu@gmail.com>  Mon, 21 Dec 2026 12:00:00 +0000
+
 fork-linux (1.0.6) resolute; urgency=medium
 
   * Open in > Open Git Bash opens the Linux terminal in the repository:

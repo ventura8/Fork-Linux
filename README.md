@@ -238,3 +238,10 @@ Thin tool entrypoints (point at `AGENTS.md`, do not fork rules): [CLAUDE.md](CLA
 ## License
 
 The code in this repository is released under the [MIT License](LICENSE). **Fork itself is proprietary software** owned by its developers and licensed under [its own terms](https://git-fork.com/license); it is not covered by this license and is never included in this repository or its packages. "Fork" and the Fork logo are trademarks of their respective owners; all other trademarks belong to their respective owners.
+
+### Optional Better Stack reporting
+
+Wrapper error reporting and command analytics are off by default. See
+[configuration and privacy](docs/TELEMETRY.md) to opt in and verify delivery with
+`fork-linux telemetry test`. `--offline` disables reporting. No repository data,
+paths, credentials or raw logs are uploaded.

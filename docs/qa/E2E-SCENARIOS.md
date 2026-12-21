@@ -20,14 +20,14 @@ mechanics such as integrity checks and pruning; `docs/qa/UPDATE-SCENARIOS.md` ha
 | Git operations through Fork's UI | 66 | 66 | 0 |
 | OS integration | 33 | 32 | 0 |
 | Native-git bridge | 9 | 9 | 0 |
-| Doctor and repository fixes | 16 | 15 | 0 |
+| Doctor and repository fixes | 17 | 16 | 0 |
 | Uninstall | 8 | 8 | 0 |
 | Snapshots and rollback | 7 | 7 | 0 |
 | Fork updates | 24 | 11 | 0 |
 | Fork for Linux upgrades | 24 | 13 | 0 |
 | Desktop environments | 136 | 0 | 0 |
 | Non-Latin font fallback | 2 | 1 | 0 |
-| **Total** | 370 | 206 | 0 |
+| **Total** | 371 | 207 | 0 |
 
 ## Setup
 
@@ -227,6 +227,7 @@ mechanics such as integrity checks and pruning; `docs/qa/UPDATE-SCENARIOS.md` ha
 | D-STATUS | status, version / --version and about / credits | real-fork | this repository | `tests/e2e/test_real_doctor.py::test_status_version_and_about` |
 | D-NO-WINE | doctor --offline --json works right after a package install, with no Wine | packaging | this repository | `packaging:deb:check_doctor_json`<br>`packaging:deb-jammy:check_doctor_json`<br>`packaging:rpm-fedora:check_doctor_json`<br>`packaging:rpm-opensuse:check_doctor_json`<br>`packaging:arch:check_doctor_json`<br>`packaging:snap:check_doctor_json`<br>`packaging:appimage:check_doctor_json`<br>`packaging:flatpak:check_doctor_json`<br>`packaging:tarball:check_doctor_json` |
 | D-DESKTOP-HANDOFF | doctor desktop.handoff reports how Fork's terminals and apps leave Wine's process tree (here: the launcher's daemon, no systemd user session) and stays ok after use | de | `fix/de-e2e` | `tests/e2e_de/test_de_fork.py::test_05_open_in_shell_opens_the_desktops_terminal`<br>`tests/e2e_de/test_de_fork.py::test_09_doctor_after_use_has_no_failures` |
+| D-TELEMETRY | Optional Better Stack reporting honors consent and offline mode | real-fork | this repository | `tests/e2e/test_real_doctor.py::test_telemetry_consent_and_offline` |
 
 ## Uninstall
 

@@ -5,7 +5,7 @@
 _fork_linux_node() {
   case $1 in
     '')
-      opts=(-h --help -V --version --json --prefix --gui --no-gui --offline -v --verbose -q --quiet --allow-root); vopts=(--prefix); subs=(setup run open update snapshot rollback settings desktop ssh git-bridge repo logs doctor uninstall status version about credits config); pos=0; pos_words=() ;;
+      opts=(-h --help -V --version --json --prefix --gui --no-gui --offline -v --verbose -q --quiet --allow-root); vopts=(--prefix); subs=(setup run open update snapshot rollback settings desktop ssh git-bridge repo logs doctor telemetry uninstall status version about credits config); pos=0; pos_words=() ;;
     'setup')
       opts=(-h --help --json --prefix --gui --no-gui --offline -v --verbose -q --quiet --allow-root --fork-version --latest --allow-untested --wine --dotnet --accept-fork-eula --only --from-step --force --reset --no-launch --list-steps); vopts=(--prefix --fork-version --wine --dotnet --only --from-step); subs=(); pos=0; pos_words=() ;;
     'run')
@@ -80,6 +80,8 @@ _fork_linux_node() {
       opts=(-h --help --json --prefix --gui --no-gui --offline -v --verbose -q --quiet --allow-root --wine --fork --velopack --setup --all --follow -f --path --bundle); vopts=(--prefix); subs=(); pos=0; pos_words=() ;;
     'doctor')
       opts=(-h --help --json --prefix --gui --no-gui --offline -v --verbose -q --quiet --allow-root --fix --deep --network --check); vopts=(--prefix --check); subs=(); pos=0; pos_words=() ;;
+    'telemetry')
+      opts=(-h --help --json --prefix --gui --no-gui --offline -v --verbose -q --quiet --allow-root); vopts=(--prefix); subs=(); pos=1; pos_words=(status test) ;;
     'uninstall')
       opts=(-h --help --json --prefix --gui --no-gui --offline -v --verbose -q --quiet --allow-root --purge --keep-downloads --yes); vopts=(--prefix); subs=(); pos=0; pos_words=() ;;
     'status')
@@ -161,6 +163,7 @@ _fork_linux_value() {
     'logs|--prefix') _files -/ ;;
     'doctor|--prefix') _files -/ ;;
     'doctor|--check') _message 'value' ;;
+    'telemetry|--prefix') _files -/ ;;
     'uninstall|--prefix') _files -/ ;;
     'status|--prefix') _files -/ ;;
     'version|--prefix') _files -/ ;;

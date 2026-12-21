@@ -22,3 +22,7 @@ Canonical agent rules: [AGENTS.md](AGENTS.md). Setup guide: [docs/INSTRUCTIONS.m
 | [git-bridge](.agents/skills/git-bridge/SKILL.md) | Experimental native-git bridge: shims, helper, record mode |
 | [desktop-integration](.agents/skills/desktop-integration/SKILL.md) | `.desktop`, metainfo, icon extraction, file-manager "Open in Fork" |
 | [legal-guardrails](.agents/skills/legal-guardrails/SKILL.md) | Fork EULA, branding, credits and no-redistribution rules |
+
+Optional Better Stack reporting is covered by the test-runner and release skills;
+[docs/TELEMETRY.md](docs/TELEMETRY.md) records consent, payloads, verification and
+maintainer dashboard details.

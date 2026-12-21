@@ -116,6 +116,11 @@ appstreamcli validate --no-net %{buildroot}%{_datadir}/metainfo/%{app_id}.metain
 %{_datadir}/fish/vendor_completions.d/fork.fish
 
 %changelog
+* Mon Dec 21 2026 Sergiu Alexandrescu <alexandrescu.sergiu@gmail.com> - 1.1.0-1
+- Opt-in Better Stack wrapper errors and usage analytics, with private data excluded.
+- Reporting status and synthetic checks; offline mode and bounded delivery.
+- Not affiliated; buy Fork at https://git-fork.com/buy.
+
 * Sun Oct 18 2026 Sergiu Alexandrescu <alexandrescu.sergiu@gmail.com> - 1.0.6-1
 - Open in > Open Git Bash opens the Linux terminal in the repository.
 - Not affiliated; buy Fork at https://git-fork.com/buy.

@@ -20,6 +20,7 @@ COMMANDS: list[str] = [
     "repo",
     "logs",
     "doctor",
+    "telemetry",
     "uninstall",
     "status",
     "version",

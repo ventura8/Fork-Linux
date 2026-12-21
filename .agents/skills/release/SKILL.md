@@ -18,3 +18,7 @@ Canonical rules: [AGENTS.md](../../../AGENTS.md).
 4. Commit `release: vX.Y.Z - <Title>` only when asked. Never tag, push or publish without the maintainer (hard rule 17).
 5. The tag runs `release.yml`: verify → PPA (gated) → 9 cells → GitHub Release with SHA256SUMS(.asc).
    A `workflow_dispatch` with `dry_run` builds everything and publishes nothing.
+
+- When changing telemetry, verify both the synthetic Errors issue and Logs row,
+  not only HTTP acceptance; keep credentials out of release artifacts. See
+  `docs/TELEMETRY.md` for the maintained data inventory and operational limits.

@@ -399,3 +399,17 @@ def test_ssh_sync_modes_dry_run_and_config(closed: Any) -> None:
     assert str(shared) in removed['removed'], removed
     assert not os.path.lexists(shared), removed
     assert not os.path.lexists(wine_config)
+
+
+def test_telemetry_consent_and_offline(closed: Any) -> None:
+    """The installed wrapper exposes reporting status and offline forbids test delivery.
+
+    Scenarios: D-TELEMETRY
+    """
+    e2e = closed
+    report = json.loads(e2e.cli("telemetry", "status", "--json").stdout)
+    assert not report["errors_configured"] and not report["analytics_configured"]
+    report = e2e.cli("telemetry", "test", "--offline", "--json", check=False,
+                     extra={"FORK_LINUX_TELEMETRY_ENABLED": "true"})
+    assert report.returncode == CHECKS_FAILED
+    assert json.loads(report.stdout)["offline"]

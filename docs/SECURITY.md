@@ -33,3 +33,12 @@ https://github.com/ventura8/Fork-Linux (not to Fork's developers).
 | Packages running code as root | No maintainer scripts in any format | `tests/test_packaging_release.py` |
 | Test harness damaging the developer's machine (2026-10-10: a home directory was deleted while real-Fork tests ran on the host) | Real-Fork / Wine tiers only in containers (AGENTS.md hard rule 18): pytest exits on the host, every Wine-starting script checks for a container; `scripts/e2e-docker.sh` mounts only the read-only tree, git dir and seed plus one scratch root outside `$HOME` (refuses `/`, homes, symlinks, unmarked roots); E2E cleanup never follows symlinks | `tests/test_real_tier_guard.py`, `tests/test_e2e_docker.py`, `tests/test_host_guards.py` |
 | CI supply chain | Pinned base images and actions (exact tags), exact pip pins, no `curl \| bash`, packaging and secrets never on fork PRs, Fork binaries never cached or uploaded | `tests/test_docker.py`, `tests/test_workflows.py` |
+
+## Optional reporting
+
+Better Stack reporting is disabled by default and by `--offline`. Its payloads
+are built from an allowlist, not redacted raw logs: no exception text, local
+variables, absolute paths, repository data or credentials are serialized.
+Endpoint validation permits only HTTPS Better Stack ingestion hosts; redirects
+are refused. Source credentials are operator configuration, never team tokens.
+See [the full data inventory and delivery limits](TELEMETRY.md).

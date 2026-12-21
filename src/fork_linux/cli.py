@@ -22,7 +22,7 @@ from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any, NoReturn
 
-from . import APP_NAME, commands, credits, logging_setup
+from . import APP_NAME, commands, credits, logging_setup, telemetry
 from .config import Config
 from .errors import Declined, ExitCode, ForkLinuxError, UnsupportedEnvironment
 from .paths import Paths
@@ -278,12 +278,23 @@ def _dispatch(argv: list[str]) -> int:
         return int(ExitCode.USAGE)
     ctx = AppContext(args)
     log_file: Path | None = None
+    reporting = telemetry.Session(args.command)
+    report_token = telemetry.activate(reporting)
     try:
         check_root(ctx)
         log_file = _configure_logging(ctx)
+        reporting = (
+            telemetry.Session(args.command) if args.command in {"telemetry", "config"} else telemetry.create(ctx)
+        )
+        telemetry.reset(report_token)
+        report_token = telemetry.activate(reporting)
         result = handler(args, ctx)
-        return int(ExitCode.OK if result is None else result)
+        code = int(ExitCode.OK if result is None else result)
+        reporting.outcome(code)
+        return code
     except ForkLinuxError as exc:
+        reporting.exception(exc, int(exc.exit_code))
+        reporting.outcome(int(exc.exit_code))
         log.debug("%s failed", args.command, exc_info=True)
         print_error(exc.message, exc.hint)
         # Declined: the user has just answered a dialog with "no"; a second one would only repeat it.
@@ -291,6 +302,8 @@ def _dispatch(argv: list[str]) -> int:
             _tell_desktop(ctx, exc.message, exc.hint)
         return int(exc.exit_code)
     except Exception as exc:
+        reporting.exception(exc, int(ExitCode.ERROR))
+        reporting.outcome(int(ExitCode.ERROR))
         log.debug("unexpected error in %s", args.command, exc_info=True)
         where = f"the details are in {log_file}; " if log_file is not None else ""
         message = f"unexpected {type(exc).__name__}: {exc}"
@@ -299,6 +312,8 @@ def _dispatch(argv: list[str]) -> int:
         _tell_desktop(ctx, message, hint)
         return int(ExitCode.ERROR)
     finally:
+        reporting.flush()
+        telemetry.reset(report_token)
         logging_setup.reset()
 
 
