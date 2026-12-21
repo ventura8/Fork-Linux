@@ -218,8 +218,10 @@ SCHEMA: dict[str, dict[str, KeySpec]] = {
         ),
     },
     "telemetry": {
-        "enabled": KeySpec("false", "Opt in to private-data-free wrapper errors and usage events in Better Stack.",
-                           kind="bool"),
+        "enabled": KeySpec(
+            "false", "Opt in to wrapper errors and usage events in Better Stack; see docs/TELEMETRY.md.",
+            kind="bool",
+        ),
         "errors_dsn": KeySpec("", "Better Stack Errors DSN; empty disables error delivery."),
         "logs_url": KeySpec("", "Better Stack Logs HTTPS ingestion URL; token from FORK_LINUX_TELEMETRY_LOGS_TOKEN."),
     },

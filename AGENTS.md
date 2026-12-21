@@ -370,4 +370,4 @@ Run `tests/test_telemetry.py` plus CLI/config/launcher tests and scenario
 `D-TELEMETRY`. Verify Errors and Logs independently with synthetic data before
 releasing transport changes; an HTTP 2xx alone is not indexed-event evidence.
 Keep Logs source tokens in the launch environment and team API tokens out of
-all client code and artifacts. Do not use Tutti for this maintainer-requested work.
+all client code and artifacts.

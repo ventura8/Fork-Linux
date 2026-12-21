@@ -26,7 +26,7 @@ from .version import get_flavor, get_version
 _HOST = re.compile(r"s[0-9]+\.[a-z0-9-]+\.betterstackdata\.com")
 _NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.<>-]{0,119}")
 _ACTIVE: contextvars.ContextVar[Session | None] = contextvars.ContextVar("telemetry", default=None)
-EXPECTED = frozenset({2, 10, 15, 16, 17, 18, 19, 20, 130})
+EXPECTED = frozenset({2, 10, 15, 16, 18, 19, 20, 130})
 
 
 def _json(value: Any) -> bytes:

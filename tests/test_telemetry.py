@@ -291,8 +291,17 @@ def test_delivery_failure_keeps_command_result(xdg: object, monkeypatch: pytest.
     monkeypatch.setenv("FORK_LINUX_TELEMETRY_LOGS_URL", f"https://{HOST}")
     monkeypatch.setenv("FORK_LINUX_TELEMETRY_LOGS_TOKEN", "test")
     sent = []
-    monkeypatch.setattr(telemetry, "_post", lambda *args: sent.append(args) and False)
+    monkeypatch.setattr(telemetry, "_post", lambda *args: sent.append(args) or False)
     assert cli.main(["about"], prog="fork-linux") == 0
     assert len(sent) == 1
     assert cli.main(["config", "set", "telemetry.enabled", "false"], prog="fork-linux") == 0
     assert len(sent) == 1
+
+
+def test_failed_health_check_is_an_operational_failure(monkeypatch: pytest.MonkeyPatch) -> None:
+    sent = []
+    monkeypatch.setattr(telemetry, "_post", lambda *args: sent.append(args) or True)
+    session = telemetry.Session("doctor", logs_url=f"https://{HOST}", token="test")
+    session.outcome(17)
+    session.flush()
+    assert json.loads(sent[0][1])["level"] == "error"
