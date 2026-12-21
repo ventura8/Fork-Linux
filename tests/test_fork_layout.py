@@ -153,8 +153,10 @@ def test_installed_version_read_error_gives_none(layout: ForkLayout, monkeypatch
     def broken_fstat(fd: int) -> os.stat_result:
         raise OSError(5, "Input/output error")
 
-    monkeypatch.setattr(fork_layout.os, "fstat", broken_fstat)
-    assert layout.installed_version() is None
+    with monkeypatch.context() as patch:
+        patch.setattr(fork_layout.os, "fstat", broken_fstat)
+        version = layout.installed_version()
+    assert version is None
 
 
 def test_is_installed(layout: ForkLayout) -> None:
