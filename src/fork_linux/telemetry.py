@@ -86,7 +86,7 @@ class Session:
     """At most two logs and one exception per invocation, separate destinations."""
 
     def __init__(self, command: str, *, logs_url: str = "", token: str = "", dsn: str = "") -> None:
-        self.command = command if command in {*commands.COMMANDS, "open", "git-bridge"} else "unknown"
+        self.command = command if command in {*commands.COMMANDS, "open", "git-bridge", "rollback", "credits"} else "unknown"
         self.logs_url = logs_url
         self.token = token
         self.dsn = dsn

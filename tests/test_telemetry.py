@@ -305,3 +305,10 @@ def test_failed_health_check_is_an_operational_failure(monkeypatch: pytest.Monke
     session.outcome(17)
     session.flush()
     assert json.loads(sent[0][1])["level"] == "error"
+
+
+def test_all_registered_commands_have_safe_names() -> None:
+    parser = cli.build_parser()
+    commands_action = next(action for action in parser._actions if isinstance(action, argparse._SubParsersAction))
+    for name in commands_action.choices:
+        assert telemetry.Session(name).command == name
