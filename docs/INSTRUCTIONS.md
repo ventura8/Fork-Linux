@@ -140,6 +140,6 @@ publishing.
 
 ## Optional error reporting and analytics
 
-See [Better Stack reporting](TELEMETRY.md) for opt-in configuration, privacy,
+See [Better Stack reporting](TELEMETRY.md) for the default-on behavior, opt-out, privacy,
 credentials and the `fork-linux telemetry status|test` commands. Offline mode
 always disables delivery. Reported launch preparation is not a Fork startup check.

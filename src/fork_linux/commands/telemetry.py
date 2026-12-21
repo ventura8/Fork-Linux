@@ -1,4 +1,4 @@
-"""Inspect opt-in reporting or explicitly test both configured destinations."""
+"""Inspect opt-out reporting or explicitly test both configured destinations."""
 
 from __future__ import annotations
 

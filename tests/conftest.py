@@ -32,6 +32,17 @@ def pytest_configure(config: pytest.Config) -> None:
 
 
 @pytest.fixture(autouse=True)
+def _no_telemetry(monkeypatch: pytest.MonkeyPatch, request: pytest.FixtureRequest) -> None:
+    """Tests and their subprocesses never send default-on reports to the project."""
+    from fork_linux import telemetry
+
+    monkeypatch.setenv("FORK_LINUX_TELEMETRY_ENABLED", "false")
+    # Transport tests replace the HTTP opener themselves; other tests never deliver.
+    if request.module.__name__ != "test_telemetry":
+        monkeypatch.setattr(telemetry, "_post", lambda *args: False)
+
+
+@pytest.fixture(autouse=True)
 def _no_system_editors(monkeypatch: pytest.MonkeyPatch) -> None:
     """IDE discovery never sees the host's system-wide Flatpak apps."""
     from fork_linux import editors

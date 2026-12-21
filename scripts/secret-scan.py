@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scan the repository, and optionally its whole git history, for committed secrets.
 
-Fork for Linux (unofficial) never needs a credential in the tree: CI secrets live in GitHub,
+Fork for Linux (unofficial) keeps management credentials out of the tree: CI secrets live in GitHub,
 the SonarCloud token in ``SONAR_TOKEN`` or the gitignored ``.sonar-token``. This scanner looks
 for the shapes real credentials have (private key blocks, cloud, GitHub, GitLab, Slack, Google,
 SonarCloud, npm and PyPI tokens), standard library only, so the lint stage needs no third-party

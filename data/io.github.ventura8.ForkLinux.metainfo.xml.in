@@ -40,6 +40,11 @@
   </supports>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.1.1" date="2026-12-21">
+      <description>
+        <p>Better Stack wrapper error reporting and analytics enabled by default, with a persistent opt-out and private data excluded.</p>
+      </description>
+    </release>
     <release version="1.1.0" date="2026-12-21">
       <description>
         <p>Optional Better Stack wrapper error reporting and usage analytics, with private data excluded.</p>

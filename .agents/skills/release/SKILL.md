@@ -20,5 +20,5 @@ Canonical rules: [AGENTS.md](../../../AGENTS.md).
    A `workflow_dispatch` with `dry_run` builds everything and publishes nothing.
 
 - When changing telemetry, verify both the synthetic Errors issue and Logs row,
-  not only HTTP acceptance; keep credentials out of release artifacts. See
+  not only HTTP acceptance; keep management API credentials out of release artifacts. See
   `docs/TELEMETRY.md` for the maintained data inventory and operational limits.

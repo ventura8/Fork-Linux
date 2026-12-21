@@ -116,6 +116,11 @@ appstreamcli validate --no-net %{buildroot}%{_datadir}/metainfo/%{app_id}.metain
 %{_datadir}/fish/vendor_completions.d/fork.fish
 
 %changelog
+* Mon Dec 21 2026 Sergiu Alexandrescu <alexandrescu.sergiu@gmail.com> - 1.1.1-1
+- Default-on Better Stack reporting with a persistent opt-out and privacy disclosure.
+- Public client ingestion settings; management credentials are never shipped.
+- Not affiliated; buy Fork at https://git-fork.com/buy.
+
 * Mon Dec 21 2026 Sergiu Alexandrescu <alexandrescu.sergiu@gmail.com> - 1.1.0-1
 - Opt-in Better Stack wrapper errors and usage analytics, with private data excluded.
 - Reporting status and synthetic checks; offline mode and bounded delivery.

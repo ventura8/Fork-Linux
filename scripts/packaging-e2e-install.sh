@@ -122,7 +122,7 @@ as_tester() {
 		HOME="${TESTER_HOME}" USER="${TESTER}" LOGNAME="${TESTER}" LANG=C.UTF-8 \
 		PATH="${TESTER_HOME}/.local/bin:/usr/local/bin:/usr/bin:/bin:/snap/bin" \
 		XDG_RUNTIME_DIR="${TESTER_RUNTIME}" "${TESTER_SESSION_ENV[@]}" \
-		APPIMAGE_EXTRACT_AND_RUN=1 NO_CLEANUP=1 \
+		APPIMAGE_EXTRACT_AND_RUN=1 NO_CLEANUP=1 FORK_LINUX_TELEMETRY_ENABLED=false \
 		"$@" || return
 	return 0
 }
@@ -417,7 +417,7 @@ check_root_refused() {
 	local home rc=0 out before
 	home="$(mktemp -d "${STAGE}/root-home.XXXXXX")"
 	before="$(find /usr/share/fork-linux | sort)"
-	env -i HOME="${home}" PATH=/usr/bin:/bin LANG=C.UTF-8 \
+	env -i HOME="${home}" PATH=/usr/bin:/bin LANG=C.UTF-8 FORK_LINUX_TELEMETRY_ENABLED=false \
 		fork-linux setup --accept-fork-eula --no-gui >"${STAGE}/root.out" 2>"${STAGE}/root.err" || rc=$?
 	if ((rc != 19)); then
 		cat "${STAGE}/root.err" >&2
@@ -425,7 +425,8 @@ check_root_refused() {
 	fi
 	grep -q "refusing to run as root" "${STAGE}/root.err" || fail "setup as root did not say why it refused"
 	[[ -z "$(ls -A "${home}")" ]] || fail "setup as root created files in its home: $(ls -A "${home}")"
-	out="$(env -i HOME="${home}" PATH=/usr/bin:/bin LANG=C.UTF-8 fork-linux --allow-root version)" ||
+	out="$(env -i HOME="${home}" PATH=/usr/bin:/bin LANG=C.UTF-8 \
+		FORK_LINUX_TELEMETRY_ENABLED=false fork-linux --allow-root version)" ||
 		fail "fork-linux --allow-root version failed"
 	[[ "${out}" == *"fork-linux ${REL_VERSION}"* ]] || fail "fork-linux --allow-root version printed '${out}'"
 	# Nothing (no bytecode cache) is written into the packaged tree, so the removal stays clean.

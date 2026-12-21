@@ -242,7 +242,8 @@ The code in this repository is released under the [MIT License](LICENSE). **Fork
 
 ### Optional Better Stack reporting
 
-Wrapper error reporting and command analytics are off by default. See
-[configuration and privacy](docs/TELEMETRY.md) to opt in and verify delivery with
+Wrapper error reporting and command analytics are enabled by default. Opt out with
+`fork-linux config set telemetry.enabled false`. See
+[configuration and privacy](docs/TELEMETRY.md), and verify delivery with
 `fork-linux telemetry test`. `--offline` disables reporting. No repository data,
 paths, credentials or raw logs are uploaded.

@@ -312,3 +312,28 @@ def test_all_registered_commands_have_safe_names() -> None:
     commands_action = next(action for action in parser._actions if isinstance(action, argparse._SubParsersAction))
     for name in commands_action.choices:
         assert telemetry.Session(name).command == name
+
+
+def test_default_reporting_and_persistent_opt_out(xdg: object, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(cli, "_is_root", lambda: False)
+    monkeypatch.delenv("FORK_LINUX_TELEMETRY_ENABLED")
+    sent = []
+    monkeypatch.setattr(telemetry, "_post", lambda *args: sent.append(args) or True)
+    assert cli.main(["telemetry", "test"], prog="fork-linux") == 0
+    assert len(sent) == 2
+    assert cli.main(["about"], prog="fork-linux") == 0
+    assert len(sent) == 3
+    assert cli.main(["about", "--offline"], prog="fork-linux") == 0
+    assert len(sent) == 3
+    assert cli.main(["config", "set", "telemetry.enabled", "false"], prog="fork-linux") == 0
+    assert cli.main(["about"], prog="fork-linux") == 0
+    assert len(sent) == 3
+
+
+def test_project_destination_token_override_and_custom_isolation() -> None:
+    ctx = context(errors_dsn="project", logs_url="project")
+    assert telemetry.create(ctx).token == "test"
+    ctx.env.clear()
+    assert telemetry.create(ctx).token == telemetry.telemetry_defaults.LOGS_TOKEN
+    ctx.config.get = lambda _section, key: {"errors_dsn": "", "logs_url": f"https://{HOST}"}[key]
+    assert telemetry.create(ctx).logs_url == ""

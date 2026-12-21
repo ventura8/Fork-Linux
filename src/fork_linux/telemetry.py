@@ -1,4 +1,4 @@
-"""Opt-in, allowlisted wrapper telemetry; never upload user text or Fork's logs.
+"""Opt-out, allowlisted wrapper telemetry; never upload user text or Fork's logs.
 
 Uses the documented Sentry envelope and Better Stack JSON protocols with only
 stdlib. Delivery is best effort, bounded, and never changes command results.
@@ -19,7 +19,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any
 
-from . import commands
+from . import commands, telemetry_defaults
 from .errors import ForkLinuxError
 from .version import get_flavor, get_version
 
@@ -213,7 +213,7 @@ def _destination(url: str, *, errors: bool = False, token: str = "") -> str:
 
 
 def _test_tier(env: dict[str, str]) -> bool:
-    """Real-tier failures are intentional; inherited opt-in must not report them."""
+    """Real-tier failures are intentional and must never reach project reporting."""
     return any(key.startswith(("FL_E2E_", "FL_REAL_")) and value == "1" for key, value in env.items())
 
 
@@ -226,6 +226,11 @@ def create(ctx: Any) -> Session:
         dsn = ctx.config.get("telemetry", "errors_dsn")
         logs_url = ctx.config.get("telemetry", "logs_url")
         token = ctx.env.get("FORK_LINUX_TELEMETRY_LOGS_TOKEN", "")
+        if dsn == "project":
+            dsn = telemetry_defaults.ERRORS_DSN
+        if logs_url == "project":
+            logs_url = telemetry_defaults.LOGS_URL
+            token = ctx.env.get("FORK_LINUX_TELEMETRY_LOGS_TOKEN", telemetry_defaults.LOGS_TOKEN)
         dsn = _destination(dsn, errors=True)
         logs_url = _destination(logs_url, token=token)
         return Session(command, logs_url=logs_url, token=token, dsn=dsn)

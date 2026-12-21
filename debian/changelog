@@ -1,3 +1,12 @@
+fork-linux (1.1.1) resolute; urgency=medium
+
+  * Enable privacy-limited Better Stack reporting by default with a persistent opt-out.
+  * Bundle project ingestion settings; isolate test traffic and custom credentials.
+  * Explain reporting and its opt-out in setup and documentation.
+  * Not affiliated with Fork's developers; buy Fork at https://git-fork.com/buy.
+
+ -- Sergiu Alexandrescu <alexandrescu.sergiu@gmail.com>  Mon, 21 Dec 2026 22:00:00 +0000
+
 fork-linux (1.1.0) resolute; urgency=medium
 
   * Add opt-in Better Stack wrapper error reporting and usage analytics.

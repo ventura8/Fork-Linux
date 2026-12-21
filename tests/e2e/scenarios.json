@@ -5022,7 +5022,7 @@
   {
     "id": "D-TELEMETRY",
     "area": "doctor",
-    "title": "Optional Better Stack reporting honors consent and offline mode",
+    "title": "Better Stack reporting honors test isolation, opt-out and offline mode",
     "tiers": [
       "real-fork"
     ],

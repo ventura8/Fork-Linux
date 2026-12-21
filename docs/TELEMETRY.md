@@ -1,40 +1,53 @@
-# Optional Better Stack reporting
+# Better Stack reporting and opt-out
 
-Fork for Linux (unofficial) can send wrapper errors and command analytics to
-Better Stack. Reporting is **off by default**, requires explicit configuration,
-and is always disabled by `--offline`. No additional Python dependency is needed.
+Fork for Linux (unofficial) sends privacy-limited wrapper errors and command
+analytics to the project's Better Stack account **by default**. No account or
+configuration is required. Reporting is always disabled by `--offline`.
 
-## Configure
+## Opt out
 
-Create a Better Stack Logs source and a separate Python Errors application,
-correlating the application with the source when it is created. Copy their
-HTTPS ingestion URL and Errors DSN from Better Stack, then configure:
+Disable reporting before setup or at any later time:
 
 ```sh
-fork-linux config set telemetry.errors_dsn 'YOUR_ERRORS_DSN'
-fork-linux config set telemetry.logs_url 'YOUR_LOGS_HTTPS_URL'
-fork-linux config set telemetry.enabled true
+fork-linux config set telemetry.enabled false
 ```
 
-Supply the Logs source token through `FORK_LINUX_TELEMETRY_LOGS_TOKEN` in the
-launch environment. It is intentionally not a config key: `config list` and
-`config get` must not print it. Never put a team API token in the application,
-repository or release package. End users may use their own Better Stack account.
-An empty or invalid Errors DSN or Logs URL disables only that destination.
-Source checkouts use `environment=development`; packages use `production`.
-Real-Fork/Wine test tiers suppress reporting even if opt-in is inherited.
+For a single invocation or launch environment, set
+`FORK_LINUX_TELEMETRY_ENABLED=false`. The configuration command itself does not
+send events. A saved opt-out survives upgrades. Re-enable with
+`fork-linux config set telemetry.enabled true`.
 
 ```sh
 fork-linux telemetry status --json
 fork-linux telemetry test --json
-fork-linux config set telemetry.enabled false
 ```
 
-The explicit test sends a synthetic error and a successful command event to
-configured destinations under `environment=telemetry-test`. Exit 0 means the
-HTTP endpoints accepted all attempted deliveries, **not** that indexing finished.
-Exit 17 means delivery was disabled, incomplete or failed. Check both destinations
-in Better Stack before relying on them. Status never prints credentials.
+The explicit test sends a synthetic error and command event under
+`environment=telemetry-test`. Exit 0 means the configured endpoints accepted
+all attempted deliveries, not that indexing finished. Exit 17 means delivery
+was disabled, incomplete or failed. Check Errors and Logs independently.
+
+## Destinations and custom accounts
+
+`telemetry.errors_dsn=project` and `telemetry.logs_url=project` select the bundled
+project destinations. Their ingestion-only client credentials are public, like
+those used by browser logging clients; they are not Better Stack management
+API tokens. They permit ingestion and must not be treated as proof that an event
+came from an authentic installation. Manage quotas and abuse at the service.
+No management API credential is shipped.
+
+To use your own account, configure a separate Errors DSN and Logs HTTPS URL:
+
+```sh
+fork-linux config set telemetry.errors_dsn 'YOUR_ERRORS_DSN'
+fork-linux config set telemetry.logs_url 'YOUR_LOGS_HTTPS_URL'
+```
+
+Supply that custom Logs source's token through
+`FORK_LINUX_TELEMETRY_LOGS_TOKEN`. The bundled token is never reused for a custom
+URL. An empty or invalid destination disables only its stream. Source checkouts
+use `environment=development`; packages use `production`. Real-Fork/Wine tiers
+suppress reporting, and unit tests disable and fake delivery.
 
 ## Collected fields and limits
 
@@ -73,8 +86,8 @@ Wine after exec. The official application stays unmodified.
 ## Maintainer verification and operational lessons
 
 The project destinations are Logs source **3006565** and Errors application
-**3006566**, in the European region, team **657889**. Credentials stay in the
-operator's environment, not this document or release artifacts.
+**3006566**, in the European region, team **657889**. Public client ingestion settings are bundled in `telemetry_defaults.py`;
+management API credentials stay outside the repository and release artifacts.
 
 - [Reporting dashboard](https://telemetry.betterstack.com/team/t657889/dashboards/1259632)
 - [Logs source](https://telemetry.betterstack.com/team/t657889/sources/3006565)
@@ -107,3 +120,8 @@ and `duration_ms` with average, maximum and histogram aggregations. Counts use
 metric rows as additional commands. Duration charts use the extracted histogram
 for percentiles, not an average labeled as a percentile. These are delivered
 event counts, not installation counts or guaranteed total executions.
+
+The default-on v1.1.1 candidate was verified again on 2026-12-21 at
+21:00:58 UTC: the unconfigured `telemetry test --json` command delivered both
+streams, and independent queries confirmed the `1.1.1-dev` Errors event and
+Logs row under `environment=telemetry-test`.

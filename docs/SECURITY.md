@@ -36,9 +36,12 @@ https://github.com/ventura8/Fork-Linux (not to Fork's developers).
 
 ## Optional reporting
 
-Better Stack reporting is disabled by default and by `--offline`. Its payloads
+Better Stack reporting is enabled by default; `telemetry.enabled=false` and
+`--offline` disable it. Its payloads
 are built from an allowlist, not redacted raw logs: no exception text, local
 variables, absolute paths, repository data or credentials are serialized.
 Endpoint validation permits only HTTPS Better Stack ingestion hosts; redirects
-are refused. Source credentials are operator configuration, never team tokens.
+are refused. Bundled ingestion-only client credentials are public and cannot authenticate the
+origin of reports. Custom source credentials are operator configuration. Team API
+tokens are never shipped.
 See [the full data inventory and delivery limits](TELEMETRY.md).

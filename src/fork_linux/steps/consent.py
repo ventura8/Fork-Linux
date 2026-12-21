@@ -66,6 +66,10 @@ def text(ctx: Ctx) -> str:
         f"  {credits.LINKS['buy']}\n\n"
         f"Downloads:\n{listed}\n\n"
         f"Disk space: {DISK}. Time: {DURATION}.\n\n"
+        "Privacy: wrapper error reports and command analytics go to Better Stack by default. "
+        "No repository data, paths, arguments or raw logs are sent. "
+        "Opt out before continuing with 'fork-linux config set telemetry.enabled false', "
+        "or use --offline.\n\n"
         "Accept Fork's license agreement and continue?"
     )
 

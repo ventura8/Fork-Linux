@@ -360,7 +360,7 @@ v1.0.0 was built in phases; rows marked **(planned)** do not exist yet. When you
 ## Optional wrapper telemetry
 
 `telemetry.py` uses stdlib HTTPS for separate Better Stack Errors envelopes and
-Logs JSON. Consent is `telemetry.enabled=false` by default; `--offline` always
+Logs JSON. Reporting is `telemetry.enabled=true` by default; a saved false value opts out; `--offline` always
 wins. Configuration and privacy limits are in `docs/TELEMETRY.md`. Never add raw
 messages, arguments, paths, locals, source text, repository data, or log uploads.
 Keep the 1.2 s total flush deadline and 150 ms pre-exec deadline. Routine command
@@ -369,5 +369,7 @@ outcomes stay out of Errors; `launch.prepared` never means Fork started. The
 Run `tests/test_telemetry.py` plus CLI/config/launcher tests and scenario
 `D-TELEMETRY`. Verify Errors and Logs independently with synthetic data before
 releasing transport changes; an HTTP 2xx alone is not indexed-event evidence.
-Keep Logs source tokens in the launch environment and team API tokens out of
-all client code and artifacts.
+Bundled project ingestion-only settings are public client credentials. Custom Logs
+tokens come from the launch environment; never reuse the project token for a custom
+URL. Keep team API tokens out of all client code and artifacts. Tests disable and
+fake reporting; source checkouts label events development.
