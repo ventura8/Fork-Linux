@@ -661,6 +661,7 @@ def test_module_entry_point_subprocess(xdg: Path) -> None:
         "PYTHONPATH": str(ROOT / "src"),
         "PYTHONDONTWRITEBYTECODE": "1",
         "FORK_LINUX_ALLOW_ROOT": "1",
+        "FORK_LINUX_TELEMETRY_ENABLED": "false",
     }
     result = subprocess.run(
         [sys.executable, "-m", "fork_linux", "about"],

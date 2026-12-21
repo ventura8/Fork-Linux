@@ -68,6 +68,12 @@ Never uploaded: repository names or contents, paths, command arguments, URLs,
 credentials, environment dumps, raw logs, source context, exception messages,
 Fork settings, account files, or proprietary Fork binaries. Better Stack receives
 the sender's network address as part of normal HTTPS delivery.
+The project Errors application removes the ingestion-enriched `user` object
+(including IP addresses) before storing new events. Its exception transformation
+preserves Better Stack's existing grouping program and appends `del(.user)`;
+its application Logs transformation also removes that object. The separate HTTP
+Logs source was independently checked and contained neither user nor IP fields.
+Custom-account operators must configure their own ingestion privacy settings.
 
 At most two analytics events (launch preparation and an outcome if exec fails)
 and one error are attempted per invocation. Configuration and telemetry commands
@@ -125,3 +131,10 @@ The default-on v1.1.1 candidate was verified again on 2026-12-21 at
 21:00:58 UTC: the unconfigured `telemetry test --json` command delivered both
 streams, and independent queries confirmed the `1.1.1-dev` Errors event and
 Logs row under `environment=telemetry-test`.
+
+A cross-project ingestion check found that Better Stack enriched Errors events
+with `user.ip_address`, despite the client sending no user data. After adding
+the server-side transformation above, the synthetic error at 21:23:35 UTC on
+2026-12-21 had neither `user` nor `user.ip_address`, with the intended
+`environment=telemetry-test` preserved. Earlier synthetic verification events
+predate that transformation; changing it does not rewrite stored history.
