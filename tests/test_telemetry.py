@@ -25,7 +25,7 @@ def test_allowlisted_payloads(monkeypatch: pytest.MonkeyPatch) -> None:
         exec(
             compile(
                 "def failed():\n    raise ValueError('secret /home/alice/repo')\nfailed()",
-                "/home/alice/repo/private.py",
+                "<privacy fixture /home/alice/repo/private.py>",
                 "exec",
             ),
             {"__name__": "fork_linux.setup"},
